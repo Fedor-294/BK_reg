@@ -1,0 +1,26 @@
+{
+  "name": "sprtbt-qa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Playwright QA harness for sprtbt.tech — responsive run of the main page and the 'Колесо фрибетов' promo modal",
+  "scripts": {
+    "run": "node qa/run.mjs",
+    "run:fast": "node qa/run.mjs --profile=smoke",
+    "run:typo": "node qa/run.mjs --profile=typo",
+    "audit:banner": "node banner-audit/audit.mjs",
+    "report": "node qa/report.mjs",
+    "test:reg": "playwright test",
+    "test:reg:headed": "playwright test --project=reg-desktop-1440 --headed",
+    "test:reg:ui": "playwright test --ui",
+    "test:reg:report": "playwright show-report",
+    "env:up": "powershell -NoProfile -ExecutionPolicy Bypass -File e2e/tools/env-up.ps1",
+    "env:down": "powershell -NoProfile -ExecutionPolicy Bypass -File e2e/tools/env-down.ps1",
+    "captcha:cluster": "node e2e/tools/captcha-cluster.mjs",
+    "captcha:templates": "node e2e/tools/captcha-templates.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "playwright": "1.65.2"
+  }
+}
